@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, Row, Col, Table, Badge, Button, Spinner, Alert } from "react-bootstrap";
+import {
+  Card,
+  Row,
+  Col,
+  Table,
+  Badge,
+  Button,
+  Spinner,
+  Alert,
+} from "react-bootstrap";
 import { apiFetch } from "@/lib/api";
 
 interface DashboardStats {
@@ -56,7 +65,8 @@ export default function AdminDashboardPage() {
     fetchStats();
   }, []);
 
-  const rupiah = (num: number) => `Rp ${Number(num || 0).toLocaleString("id-ID")}`;
+  const rupiah = (num: number) =>
+    `Rp ${Number(num || 0).toLocaleString("id-ID")}`;
 
   return (
     <div className="container-fluid px-0">
@@ -98,7 +108,9 @@ export default function AdminDashboardPage() {
                 <Card.Body>
                   <div className="d-flex justify-content-between align-items-center">
                     <div>
-                      <div className="text-muted small fw-semibold text-uppercase">Total Pengguna</div>
+                      <div className="text-muted small fw-semibold text-uppercase">
+                        Total Pengguna
+                      </div>
                       <div className="fs-3 fw-bold text-dark mt-1">
                         {stats?.user_count ?? 0}
                       </div>
@@ -107,7 +119,10 @@ export default function AdminDashboardPage() {
                       <i className="bi bi-people fs-4"></i>
                     </div>
                   </div>
-                  <Link href="/admin/users" className="small text-primary text-decoration-none d-inline-block mt-2">
+                  <Link
+                    href="/admin/users"
+                    className="small text-primary text-decoration-none d-inline-block mt-2"
+                  >
                     Kelola Pengguna &rarr;
                   </Link>
                 </Card.Body>
@@ -119,7 +134,9 @@ export default function AdminDashboardPage() {
                 <Card.Body>
                   <div className="d-flex justify-content-between align-items-center">
                     <div>
-                      <div className="text-muted small fw-semibold text-uppercase">Total Pesanan</div>
+                      <div className="text-muted small fw-semibold text-uppercase">
+                        Total Pesanan
+                      </div>
                       <div className="fs-3 fw-bold text-dark mt-1">
                         {stats?.order_count ?? 0}
                       </div>
@@ -128,7 +145,10 @@ export default function AdminDashboardPage() {
                       <i className="bi bi-receipt fs-4"></i>
                     </div>
                   </div>
-                  <Link href="/admin/orders" className="small text-warning text-decoration-none d-inline-block mt-2">
+                  <Link
+                    href="/admin/orders"
+                    className="small text-warning text-decoration-none d-inline-block mt-2"
+                  >
                     Lihat Semua Pesanan &rarr;
                   </Link>
                 </Card.Body>
@@ -140,7 +160,9 @@ export default function AdminDashboardPage() {
                 <Card.Body>
                   <div className="d-flex justify-content-between align-items-center">
                     <div>
-                      <div className="text-muted small fw-semibold text-uppercase">Total Menu</div>
+                      <div className="text-muted small fw-semibold text-uppercase">
+                        Total Menu
+                      </div>
                       <div className="fs-3 fw-bold text-dark mt-1">
                         {stats?.menu_count ?? 0}
                       </div>
@@ -149,7 +171,10 @@ export default function AdminDashboardPage() {
                       <i className="bi bi-cup-hot fs-4"></i>
                     </div>
                   </div>
-                  <Link href="/admin/menu" className="small text-danger text-decoration-none d-inline-block mt-2">
+                  <Link
+                    href="/admin/menu"
+                    className="small text-danger text-decoration-none d-inline-block mt-2"
+                  >
                     Kelola Menu &rarr;
                   </Link>
                 </Card.Body>
@@ -161,7 +186,9 @@ export default function AdminDashboardPage() {
                 <Card.Body>
                   <div className="d-flex justify-content-between align-items-center">
                     <div>
-                      <div className="text-muted small fw-semibold text-uppercase">Total Pendapatan</div>
+                      <div className="text-muted small fw-semibold text-uppercase">
+                        Total Pendapatan
+                      </div>
                       <div className="fs-4 fw-bold text-dark mt-1">
                         {rupiah(stats?.total_revenue ?? 0)}
                       </div>
@@ -170,7 +197,10 @@ export default function AdminDashboardPage() {
                       <i className="bi bi-currency-dollar fs-4"></i>
                     </div>
                   </div>
-                  <Link href="/admin/profit" className="small text-success text-decoration-none d-inline-block mt-2">
+                  <Link
+                    href="/admin/profit"
+                    className="small text-success text-decoration-none d-inline-block mt-2"
+                  >
                     Detail Profit &rarr;
                   </Link>
                 </Card.Body>
@@ -182,7 +212,10 @@ export default function AdminDashboardPage() {
           <Card className="border-0 shadow-sm rounded-3 mb-4">
             <Card.Header className="bg-white py-3 d-flex justify-content-between align-items-center">
               <h5 className="mb-0 fw-bold">Pesanan Terbaru</h5>
-              <Link href="/admin/orders" className="btn btn-sm btn-outline-danger">
+              <Link
+                href="/admin/orders"
+                className="btn btn-sm btn-outline-danger"
+              >
                 Lihat Semua
               </Link>
             </Card.Header>
@@ -208,12 +241,17 @@ export default function AdminDashboardPage() {
                   ) : (
                     stats.recent_orders.map((o) => (
                       <tr key={o.id}>
-                        <td className="fw-semibold text-danger">{o.order_number}</td>
+                        <td className="fw-semibold text-danger">
+                          {o.order_number}
+                        </td>
                         <td>{o.customer}</td>
                         <td>{o.item_count} porsi</td>
                         <td className="fw-bold">{rupiah(o.total)}</td>
                         <td>
-                          <Badge bg={statusColors[o.status] || "secondary"} className="text-capitalize">
+                          <Badge
+                            bg={statusColors[o.status] || "secondary"}
+                            className="text-capitalize"
+                          >
                             {o.status}
                           </Badge>
                         </td>

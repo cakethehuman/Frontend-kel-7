@@ -2,8 +2,16 @@
 
 import { apiFetch } from "@/lib/api";
 import { useEffect, useState } from "react";
-import { Badge, Button, Table, Spinner, Alert, Card, Row, Col } from "react-bootstrap";
-
+import {
+  Badge,
+  Button,
+  Table,
+  Spinner,
+  Alert,
+  Card,
+  Row,
+  Col,
+} from "react-bootstrap";
 
 interface User {
   id: number;
@@ -39,7 +47,7 @@ export default function AdminUsersPage() {
       return JSON.parse(text);
     } catch {
       throw new Error(
-        `Server returned invalid JSON. Status: ${res.status}. Check the browser console.`
+        `Server returned invalid JSON. Status: ${res.status}. Check the browser console.`,
       );
     }
   };
@@ -53,7 +61,9 @@ export default function AdminUsersPage() {
       const data = await readResponse(res);
 
       if (!res.ok) {
-        throw new Error(data?.message || "Gagal mengambil data pengguna dari server.");
+        throw new Error(
+          data?.message || "Gagal mengambil data pengguna dari server.",
+        );
       }
 
       setUsers(Array.isArray(data) ? data : []);
@@ -75,7 +85,11 @@ export default function AdminUsersPage() {
       return;
     }
 
-    if (confirm(`Apakah Anda yakin ingin menghapus pengguna "${user.name}" (${user.email})?`)) {
+    if (
+      confirm(
+        `Apakah Anda yakin ingin menghapus pengguna "${user.name}" (${user.email})?`,
+      )
+    ) {
       try {
         setDeletingId(user.id);
 
@@ -100,7 +114,7 @@ export default function AdminUsersPage() {
   };
 
   const adminCount = users.filter(
-    (u) => u.is_admin === 1 || u.role === "admin"
+    (u) => u.is_admin === 1 || u.role === "admin",
   ).length;
 
   const regularCount = users.length - adminCount;
@@ -216,7 +230,8 @@ export default function AdminUsersPage() {
                   </td>
 
                   <td>
-                    <span className="fw-semibold">{u.total_orders}</span> pesanan
+                    <span className="fw-semibold">{u.total_orders}</span>{" "}
+                    pesanan
                   </td>
 
                   <td className="text-end">
@@ -245,4 +260,3 @@ export default function AdminUsersPage() {
     </div>
   );
 }
-

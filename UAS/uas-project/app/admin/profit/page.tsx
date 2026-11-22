@@ -1,9 +1,8 @@
 "use client";
 
-import { apiFetch } from "@/lib/api"; import { useEffect, useState } from "react";
+import { apiFetch } from "@/lib/api";
+import { useEffect, useState } from "react";
 import { Card, Col, Form, Row, Spinner, Alert } from "react-bootstrap";
-
-
 
 interface MonthlyData {
   month: string;
@@ -53,11 +52,18 @@ export default function AdminProfitPage() {
     { month: "Jul", revenue: 4200000, cost: 2520000 },
     { month: "Aug", revenue: 4800000, cost: 2880000 },
     { month: "Sep", revenue: 5100000, cost: 3060000 },
-    { month: "Oct / Nov (Now)", revenue: currentMonthRev, cost: Math.round(currentMonthRev * 0.6) },
+    {
+      month: "Oct / Nov (Now)",
+      revenue: currentMonthRev,
+      cost: Math.round(currentMonthRev * 0.6),
+    },
   ];
 
-  const data = monthly.slice(-range).map((m) => ({ ...m, profit: m.revenue - m.cost }));
-  const total = (key: "revenue" | "cost" | "profit") => data.reduce((sum, m) => sum + m[key], 0);
+  const data = monthly
+    .slice(-range)
+    .map((m) => ({ ...m, profit: m.revenue - m.cost }));
+  const total = (key: "revenue" | "cost" | "profit") =>
+    data.reduce((sum, m) => sum + m[key], 0);
 
   return (
     <div className="container-fluid px-0">
@@ -65,7 +71,8 @@ export default function AdminProfitPage() {
         <div>
           <h2 className="fw-bold mb-1">Analisis Profit & Keuangan</h2>
           <p className="text-muted mb-0">
-            Perhitungan estimasi omzet, beban modal (HPP 60%), dan laba bersih resto.
+            Perhitungan estimasi omzet, beban modal (HPP 60%), dan laba bersih
+            resto.
           </p>
         </div>
         <Form.Select
@@ -94,8 +101,14 @@ export default function AdminProfitPage() {
           <Row className="g-3 mb-4">
             {series.map((s) => (
               <Col key={s.key} xs={12} md={4}>
-                <Card body className="border-0 shadow-sm rounded-3 h-100" style={{ borderLeft: `4px solid ${s.color}` }}>
-                  <div className="text-muted small fw-semibold text-uppercase">{s.label}</div>
+                <Card
+                  body
+                  className="border-0 shadow-sm rounded-3 h-100"
+                  style={{ borderLeft: `4px solid ${s.color}` }}
+                >
+                  <div className="text-muted small fw-semibold text-uppercase">
+                    {s.label}
+                  </div>
                   <div className="fs-3 fw-bold mt-2" style={{ color: s.color }}>
                     {rupiah(total(s.key))}
                   </div>
@@ -123,9 +136,13 @@ export default function AdminProfitPage() {
                     return (
                       <tr key={row.month}>
                         <td className="fw-semibold">{row.month}</td>
-                        <td className="text-primary fw-bold">{rupiah(row.revenue)}</td>
+                        <td className="text-primary fw-bold">
+                          {rupiah(row.revenue)}
+                        </td>
                         <td className="text-danger">{rupiah(row.cost)}</td>
-                        <td className="text-success fw-bold">{rupiah(row.profit)}</td>
+                        <td className="text-success fw-bold">
+                          {rupiah(row.profit)}
+                        </td>
                         <td>
                           <span className="badge bg-success bg-opacity-10 text-success border border-success">
                             {margin}%

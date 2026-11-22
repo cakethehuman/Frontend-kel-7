@@ -77,7 +77,9 @@ router.get("/", ...requireAdmin, async (_req, res) => {
     res.json(formatted);
   } catch (error) {
     console.error("Error fetching orders:", error);
-    res.status(500).json({ message: "Gagal mengambil daftar pesanan dari database." });
+    res
+      .status(500)
+      .json({ message: "Gagal mengambil daftar pesanan dari database." });
   }
 });
 
@@ -155,15 +157,24 @@ router.post("/", loggedIn, async (req, res) => {
       return;
     }
 
-    if (tipe === "dinein" && (!Number.isInteger(meja) || meja < 1 || meja > MAKS_MEJA)) {
-      res.status(400).json({ message: `Nomor Meja Harus 1 Sampai ${MAKS_MEJA}.` });
+    if (
+      tipe === "dinein" &&
+      (!Number.isInteger(meja) || meja < 1 || meja > MAKS_MEJA)
+    ) {
+      res
+        .status(400)
+        .json({ message: `Nomor Meja Harus 1 Sampai ${MAKS_MEJA}.` });
       return;
     }
 
     if (tipe === "dinein") {
       const terpakai = await ambilMejaTerpakai();
       if (terpakai.includes(meja)) {
-        res.status(409).json({ message: `Meja ${meja} sedang dipakai. Silakan pilih meja lain.` });
+        res
+          .status(409)
+          .json({
+            message: `Meja ${meja} sedang dipakai. Silakan pilih meja lain.`,
+          });
         return;
       }
     }
@@ -191,21 +202,31 @@ router.post("/", loggedIn, async (req, res) => {
       where: {
         OR: [
           { slug: { in: daftarKeys } },
-          { menu_id: { in: daftarKeys.map((k) => Number(k)).filter((n) => Number.isInteger(n) && n > 0) } },
+          {
+            menu_id: {
+              in: daftarKeys
+                .map((k) => Number(k))
+                .filter((n) => Number.isInteger(n) && n > 0),
+            },
+          },
         ],
       },
     });
 
     if (menus.length === 0) {
       res.status(400).json({
-        message: "Menu tidak ditemukan di database. Pastikan seed sudah dijalankan.",
+        message:
+          "Menu tidak ditemukan di database. Pastikan seed sudah dijalankan.",
       });
       return;
     }
 
     let subtotal = 0;
     const baris = menus.map((menu) => {
-      const key = menu.slug && jumlahPerSlug[menu.slug] !== undefined ? menu.slug : String(menu.menu_id);
+      const key =
+        menu.slug && jumlahPerSlug[menu.slug] !== undefined
+          ? menu.slug
+          : String(menu.menu_id);
       const jumlah = jumlahPerSlug[key] ?? 1;
       subtotal += menu.price * jumlah;
       return {
@@ -244,7 +265,9 @@ router.post("/", loggedIn, async (req, res) => {
     });
   } catch (error) {
     console.error("Error creating order:", error);
-    res.status(500).json({ message: "Terjadi kesalahan server saat memproses pesanan." });
+    res
+      .status(500)
+      .json({ message: "Terjadi kesalahan server saat memproses pesanan." });
   }
 });
 

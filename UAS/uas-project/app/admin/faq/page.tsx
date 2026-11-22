@@ -12,7 +12,6 @@ import {
   Table,
 } from "react-bootstrap";
 
-
 interface Faq {
   id: number;
   question: string;
@@ -20,11 +19,7 @@ interface Faq {
   sort_order: number;
 }
 
-
-
 const emptyForm = { question: "", answer: "", sort_order: 0 };
-
-
 
 export default function AdminFaqPage() {
   const [faqs, setFaqs] = useState<Faq[]>([]);
@@ -85,17 +80,14 @@ export default function AdminFaqPage() {
 
     try {
       const sedangEdit = editingId !== null;
-      const res = await apiFetch(
-        sedangEdit ? `/faqs/${editingId}` : `/faqs`,
-        {
-          method: sedangEdit ? "PUT" : "POST",
-          body: JSON.stringify({
-            question: form.question.trim(),
-            answer: form.answer.trim(),
-            sort_order: form.sort_order,
-          }),
-        },
-      );
+      const res = await apiFetch(sedangEdit ? `/faqs/${editingId}` : `/faqs`, {
+        method: sedangEdit ? "PUT" : "POST",
+        body: JSON.stringify({
+          question: form.question.trim(),
+          answer: form.answer.trim(),
+          sort_order: form.sort_order,
+        }),
+      });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Gagal menyimpan FAQ");

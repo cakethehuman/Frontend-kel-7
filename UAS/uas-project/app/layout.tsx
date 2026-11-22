@@ -15,7 +15,7 @@ import "./css/about.css";
 import "./css/profile.css";
 
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer"
+import Footer from "@/components/Footer";
 import CartButton from "@/components/CartButton";
 
 const libre = Libre_Baskerville({
@@ -38,12 +38,15 @@ export const metadata: Metadata = {
   description: "Mie Belitung - Makanan Khas Belitung",
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${libre.variable} ${nunito.variable}`} suppressHydrationWarning>
+    <html
+      lang="id"
+      className={`${libre.variable} ${nunito.variable}`}
+      suppressHydrationWarning
+    >
       <body className="d-flex flex-column min-vh-100 bg-beige text-dark">
         <AuthProvider>
           <Navbar />

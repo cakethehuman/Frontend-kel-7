@@ -40,7 +40,9 @@ router.get("/", ...requireAdmin, async (_req, res) => {
     res.json(mapped);
   } catch (error) {
     console.error("Error fetching users:", error);
-    res.status(500).json({ message: "Gagal mengambil data user dari database." });
+    res
+      .status(500)
+      .json({ message: "Gagal mengambil data user dari database." });
   }
 });
 
@@ -63,7 +65,9 @@ router.delete("/:id", ...requireAdmin, async (req, res) => {
     }
 
     if (targetUser.is_admin === 1) {
-      res.status(403).json({ message: "Tidak dapat menghapus akun administrator!" });
+      res
+        .status(403)
+        .json({ message: "Tidak dapat menghapus akun administrator!" });
       return;
     }
 

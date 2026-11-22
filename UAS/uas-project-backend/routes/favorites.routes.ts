@@ -54,7 +54,9 @@ router.post("/", loggedIn, async (req, res) => {
     const userId = Number(res.locals.user.user_id);
 
     if (!body.name || !body.region) {
-      res.status(400).json({ message: "Nama kuliner dan wilayah wajib diisi." });
+      res
+        .status(400)
+        .json({ message: "Nama kuliner dan wilayah wajib diisi." });
       return;
     }
 

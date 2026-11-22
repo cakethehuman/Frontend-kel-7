@@ -43,9 +43,18 @@ function bacaBaris(mentah: string): string[] {
 export default function AboutPage() {
   const { teks, daftar } = useSiteContent("about");
 
-  const gambarIntro = gambarAman("about.intro.image", teks("about.intro.image"));
-  const gambarResep = gambarAman("about.recipe.image", teks("about.recipe.image"));
-  const gambarPenutup = gambarAman("about.closing.image", teks("about.closing.image"));
+  const gambarIntro = gambarAman(
+    "about.intro.image",
+    teks("about.intro.image"),
+  );
+  const gambarResep = gambarAman(
+    "about.recipe.image",
+    teks("about.recipe.image"),
+  );
+  const gambarPenutup = gambarAman(
+    "about.closing.image",
+    teks("about.closing.image"),
+  );
 
   const [bukaSelengkapnya, setBukaSelengkapnya] = useState(false);
   const [faqAktif, setFaqAktif] = useState(0);
@@ -190,7 +199,9 @@ export default function AboutPage() {
               ))}
             </ul>
 
-            <h3 className="heading-small">{teks("about.recipe.steps_title")}</h3>
+            <h3 className="heading-small">
+              {teks("about.recipe.steps_title")}
+            </h3>
             <ol className="recipe-steps">
               {langkah.map((l, i) => (
                 <li key={i}>{l}</li>

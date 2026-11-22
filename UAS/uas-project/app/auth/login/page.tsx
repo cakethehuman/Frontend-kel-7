@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
-import { apiFetch } from "@/lib/api"
+import { apiFetch } from "@/lib/api";
 import { Container, Form, Button, Alert, Spinner } from "react-bootstrap";
 import "@/app/css/constants.css";
 import Link from "next/link";
@@ -34,7 +34,6 @@ export default function Login() {
       router.replace(user.is_admin === 1 ? "/admin" : "/menu");
     }
   }, [authLoading, user, router]);
-
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -74,14 +73,13 @@ export default function Login() {
         data = JSON.parse(text);
       } catch {
         throw new Error(
-          "Server returned invalid JSON. Check the browser console."
+          "Server returned invalid JSON. Check the browser console.",
         );
       }
 
       if (!res.ok) {
         throw new Error(
-          data.message ||
-          "Gagal masuk. Periksa kembali email dan password."
+          data.message || "Gagal masuk. Periksa kembali email dan password.",
         );
       }
 
@@ -96,7 +94,6 @@ export default function Login() {
           router.replace("/menu");
         }
       }, 700);
-
     } catch (err: any) {
       console.error("Login error:", err);
       setError(err.message || "Terjadi kesalahan saat login.");
@@ -127,9 +124,7 @@ export default function Login() {
               </Alert>
             )}
 
-            {success && (
-              <Alert variant="success">{success}</Alert>
-            )}
+            {success && <Alert variant="success">{success}</Alert>}
 
             <Form
               id="loginForm"
@@ -169,11 +164,7 @@ export default function Login() {
               >
                 {loading ? (
                   <>
-                    <Spinner
-                      size="sm"
-                      animation="border"
-                      className="me-2"
-                    />
+                    <Spinner size="sm" animation="border" className="me-2" />
                     Memproses...
                   </>
                 ) : (
@@ -184,10 +175,7 @@ export default function Login() {
 
             <div className="d-flex justify-content-center p-2 mt-3">
               <div className="d-flex flex-column gap-2 text-center small">
-                <Link
-                  href="/auth/register"
-                  className="text-decoration-none"
-                >
+                <Link href="/auth/register" className="text-decoration-none">
                   Belum punya akun? Daftar di sini
                 </Link>
 
@@ -205,4 +193,3 @@ export default function Login() {
     </section>
   );
 }
-

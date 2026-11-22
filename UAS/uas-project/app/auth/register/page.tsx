@@ -83,11 +83,17 @@ export default function RegisterPage() {
           <div className="p-4 p-md-5 w-100">
             <div className="d-flex flex-column align-items-center mb-4">
               <h1 className="fs-2 text-danger fw-bold mb-1">REGISTER</h1>
-              <p className="text-muted small">Buat akun baru untuk memesan Mie Belitung</p>
+              <p className="text-muted small">
+                Buat akun baru untuk memesan Mie Belitung
+              </p>
             </div>
 
             {error && (
-              <Alert variant="danger" onClose={() => setError(null)} dismissible>
+              <Alert
+                variant="danger"
+                onClose={() => setError(null)}
+                dismissible
+              >
                 {error}
               </Alert>
             )}

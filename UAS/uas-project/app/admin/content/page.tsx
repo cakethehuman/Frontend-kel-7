@@ -213,9 +213,7 @@ function IsiDaftar({
                   onChange={(e) => ubah(i, f.name, e.target.value)}
                 />
               )}
-              {f.hint && (
-                <Form.Text className="text-muted">{f.hint}</Form.Text>
-              )}
+              {f.hint && <Form.Text className="text-muted">{f.hint}</Form.Text>}
             </div>
           ))}
         </div>
@@ -252,9 +250,10 @@ export default function AdminContentPage() {
         if (!res.ok) throw new Error("Gagal mengambil konten dari server.");
 
         const data: unknown = await res.json();
-        const mentah = (
-          data && typeof data === "object" ? data : {}
-        ) as Record<string, unknown>;
+        const mentah = (data && typeof data === "object" ? data : {}) as Record<
+          string,
+          unknown
+        >;
 
         const efektif: Peta = {};
         for (const entry of contentEntries) {
@@ -457,7 +456,9 @@ export default function AdminContentPage() {
         </Tabs>
       )}
 
-      {!loading && <div className="d-flex justify-content-end">{tombolSimpan}</div>}
+      {!loading && (
+        <div className="d-flex justify-content-end">{tombolSimpan}</div>
+      )}
     </div>
   );
 }

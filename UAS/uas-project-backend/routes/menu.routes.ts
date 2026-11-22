@@ -29,7 +29,9 @@ router.get("/", async (_req, res) => {
     res.json(menus.map(formatMenuItem));
   } catch (error) {
     console.error("Error fetching menu items:", error);
-    res.status(500).json({ message: "Gagal mengambil data menu dari database" });
+    res
+      .status(500)
+      .json({ message: "Gagal mengambil data menu dari database" });
   }
 });
 
@@ -76,7 +78,8 @@ router.get("/:id", async (req, res) => {
 
 router.post("/", ...requireAdmin, async (req, res) => {
   try {
-    const { name, description, item_type, category, price, image, img, slug } = req.body;
+    const { name, description, item_type, category, price, image, img, slug } =
+      req.body;
 
     if (!name || String(name).trim().length < 1) {
       res.status(400).json({ message: "Minimal ada 1 huruf" });
@@ -128,18 +131,23 @@ router.put("/:id", ...requireAdmin, async (req, res) => {
       return;
     }
 
-    const { name, description, item_type, category, price, image, img, slug } = req.body;
+    const { name, description, item_type, category, price, image, img, slug } =
+      req.body;
 
     const updated = await prisma.menu.update({
       where: { menu_id: id },
       data: {
         ...(name !== undefined && { name: String(name).trim() }),
-        ...(description !== undefined && { description: String(description).trim() }),
+        ...(description !== undefined && {
+          description: String(description).trim(),
+        }),
         ...(item_type !== undefined || category !== undefined
           ? { item_type: item_type || category }
           : {}),
         ...(price !== undefined && { price: Number(price) }),
-        ...(image !== undefined || img !== undefined ? { image: image || img } : {}),
+        ...(image !== undefined || img !== undefined
+          ? { image: image || img }
+          : {}),
         ...(slug !== undefined && { slug }),
       },
     });

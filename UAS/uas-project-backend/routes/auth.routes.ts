@@ -16,7 +16,9 @@ router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body ?? {};
 
-    const cleanEmail = String(email ?? "").trim().toLowerCase();
+    const cleanEmail = String(email ?? "")
+      .trim()
+      .toLowerCase();
     const cleanPassword = String(password ?? "");
 
     if (!cleanEmail || !cleanPassword) {
@@ -63,7 +65,9 @@ router.post("/login", async (req, res) => {
     });
   } catch (error) {
     console.error("Error saat login:", error);
-    res.status(500).json({ message: "Terjadi kesalahan server saat memproses login." });
+    res
+      .status(500)
+      .json({ message: "Terjadi kesalahan server saat memproses login." });
   }
 });
 
@@ -72,7 +76,9 @@ router.post("/register", async (req, res) => {
     const { name, email, password } = req.body ?? {};
 
     const cleanName = String(name ?? "").trim();
-    const cleanEmail = String(email ?? "").trim().toLowerCase();
+    const cleanEmail = String(email ?? "")
+      .trim()
+      .toLowerCase();
     const cleanPassword = String(password ?? "");
 
     if (cleanName.length < 3) {
@@ -86,7 +92,9 @@ router.post("/register", async (req, res) => {
     }
 
     if (cleanPassword.length < 6) {
-      res.status(400).json({ message: "Password minimal 6 karakter demi keamanan." });
+      res
+        .status(400)
+        .json({ message: "Password minimal 6 karakter demi keamanan." });
       return;
     }
 
@@ -95,7 +103,9 @@ router.post("/register", async (req, res) => {
     });
 
     if (existingUser) {
-      res.status(409).json({ message: "Email ini sudah terdaftar. Silakan login." });
+      res
+        .status(409)
+        .json({ message: "Email ini sudah terdaftar. Silakan login." });
       return;
     }
 
@@ -127,14 +137,15 @@ router.post("/register", async (req, res) => {
     });
   } catch (error) {
     console.error("Error saat registrasi:", error);
-    res.status(500).json({ message: "Terjadi kesalahan server saat memproses registrasi." });
+    res
+      .status(500)
+      .json({ message: "Terjadi kesalahan server saat memproses registrasi." });
   }
 });
 
 router.get("/me", loggedIn, async (_req, res) => {
   try {
     const userId = res.locals.user.user_id;
-
 
     if (!userId || !Number.isInteger(userId)) {
       res.status(401).json({ message: "Sesi tidak valid atau belum login." });
@@ -171,12 +182,13 @@ router.post("/logout", (_req, res) => {
   const { maxAge, ...opsiHapus } = cookieOptions;
   res.clearCookie(COOKIE_NAME, opsiHapus);
   res.json({ message: "Logout berhasil" });
-})
-
+});
 
 router.post("/forgot-password", async (req, res) => {
   try {
-    const email = String(req.body?.email ?? "").trim().toLowerCase();
+    const email = String(req.body?.email ?? "")
+      .trim()
+      .toLowerCase();
 
     if (!EMAIL_REGEX.test(email)) {
       res.status(400).json({ message: "Format email tidak valid." });
@@ -193,7 +205,8 @@ router.post("/forgot-password", async (req, res) => {
 
       const bolehKirim =
         !terakhir ||
-        Date.now() - terakhir.created_at.getTime() > DELAY_BEFORE_NEXT_OTP_IN_SECONDS * 1000;
+        Date.now() - terakhir.created_at.getTime() >
+          DELAY_BEFORE_NEXT_OTP_IN_SECONDS * 1000;
 
       if (bolehKirim) {
         const otp = buatOtp();
@@ -205,7 +218,9 @@ router.post("/forgot-password", async (req, res) => {
             data: {
               user_id: user.user_id,
               otp_hash: hashOtp(user.user_id, otp),
-              expires_at: new Date(Date.now() + OTP_DURATION_IN_MINUTE * 60_000),
+              expires_at: new Date(
+                Date.now() + OTP_DURATION_IN_MINUTE * 60_000,
+              ),
             },
           }),
         ]);
@@ -215,9 +230,9 @@ router.post("/forgot-password", async (req, res) => {
             user.email,
             "Kode reset password",
             `Halo ${user.name},\n\n` +
-            `Kode verifikasi untuk mereset password kamu:\n\n${otp}\n\n` +
-            `Kode berlaku ${OTP_DURATION_IN_MINUTE} menit. Jangan bagikan kode ini ke siapa pun.\n` +
-            `Jika kamu tidak meminta reset password, abaikan email ini.`,
+              `Kode verifikasi untuk mereset password kamu:\n\n${otp}\n\n` +
+              `Kode berlaku ${OTP_DURATION_IN_MINUTE} menit. Jangan bagikan kode ini ke siapa pun.\n` +
+              `Jika kamu tidak meminta reset password, abaikan email ini.`,
           );
         } catch (error) {
           // dicatat di server saja, respons ke client tetap sama
@@ -232,13 +247,17 @@ router.post("/forgot-password", async (req, res) => {
     });
   } catch (error) {
     console.error("Error forgot-password:", error);
-    res.status(500).json({ message: "Terjadi kesalahan server. Coba lagi nanti." });
+    res
+      .status(500)
+      .json({ message: "Terjadi kesalahan server. Coba lagi nanti." });
   }
 });
 
 router.post("/reset-password", async (req, res) => {
   try {
-    const email = String(req.body?.email ?? "").trim().toLowerCase();
+    const email = String(req.body?.email ?? "")
+      .trim()
+      .toLowerCase();
     const otp = String(req.body?.otp ?? "").trim();
     const passwordBaru = String(req.body?.new_password ?? "");
 
@@ -248,12 +267,16 @@ router.post("/reset-password", async (req, res) => {
     }
 
     if (passwordBaru.length < 6) {
-      res.status(400).json({ message: "Password minimal 6 karakter demi keamanan." });
+      res
+        .status(400)
+        .json({ message: "Password minimal 6 karakter demi keamanan." });
       return;
     }
 
     // satu pesan untuk semua kegagalan, supaya tidak membocorkan apa pun
-    const GAGAL = { message: "Kode salah atau sudah kedaluwarsa. Silakan minta kode baru." };
+    const GAGAL = {
+      message: "Kode salah atau sudah kedaluwarsa. Silakan minta kode baru.",
+    };
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
@@ -291,13 +314,15 @@ router.post("/reset-password", async (req, res) => {
       prisma.passwordReset.deleteMany({ where: { user_id: user.user_id } }),
     ]);
 
-    res.json({ message: "Password berhasil diubah. Silakan login dengan password baru." });
+    res.json({
+      message: "Password berhasil diubah. Silakan login dengan password baru.",
+    });
   } catch (error) {
     console.error("Error reset-password:", error);
-    res.status(500).json({ message: "Terjadi kesalahan server. Coba lagi nanti." });
+    res
+      .status(500)
+      .json({ message: "Terjadi kesalahan server. Coba lagi nanti." });
   }
 });
 
-
 export default router;
-
