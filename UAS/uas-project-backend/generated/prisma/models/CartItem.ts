@@ -464,7 +464,6 @@ export type CartItemCreateOrConnectWithoutMenuInput = {
 
 export type CartItemCreateManyMenuInputEnvelope = {
   data: Prisma.CartItemCreateManyMenuInput | Prisma.CartItemCreateManyMenuInput[]
-  skipDuplicates?: boolean
 }
 
 export type CartItemUpsertWithWhereUniqueWithoutMenuInput = {
@@ -511,7 +510,6 @@ export type CartItemCreateOrConnectWithoutCartInput = {
 
 export type CartItemCreateManyCartInputEnvelope = {
   data: Prisma.CartItemCreateManyCartInput | Prisma.CartItemCreateManyCartInput[]
-  skipDuplicates?: boolean
 }
 
 export type CartItemUpsertWithWhereUniqueWithoutCartInput = {
@@ -1300,7 +1298,6 @@ export type CartItemCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many CartItems.
    */
   data: Prisma.CartItemCreateManyInput | Prisma.CartItemCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1319,7 +1316,6 @@ export type CartItemCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many CartItems.
    */
   data: Prisma.CartItemCreateManyInput | Prisma.CartItemCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

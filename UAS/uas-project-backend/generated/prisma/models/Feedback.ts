@@ -504,7 +504,6 @@ export type FeedbackCreateOrConnectWithoutUserInput = {
 
 export type FeedbackCreateManyUserInputEnvelope = {
   data: Prisma.FeedbackCreateManyUserInput | Prisma.FeedbackCreateManyUserInput[]
-  skipDuplicates?: boolean
 }
 
 export type FeedbackUpsertWithWhereUniqueWithoutUserInput = {
@@ -1316,7 +1315,6 @@ export type FeedbackCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many Feedbacks.
    */
   data: Prisma.FeedbackCreateManyInput | Prisma.FeedbackCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1335,7 +1333,6 @@ export type FeedbackCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many Feedbacks.
    */
   data: Prisma.FeedbackCreateManyInput | Prisma.FeedbackCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

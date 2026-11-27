@@ -1331,7 +1331,6 @@ export type MenuCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * The data used to create many Menus.
    */
   data: Prisma.MenuCreateManyInput | Prisma.MenuCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1350,7 +1349,6 @@ export type MenuCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Menus.
    */
   data: Prisma.MenuCreateManyInput | Prisma.MenuCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
