@@ -195,13 +195,13 @@ export default function FavoriteSection({
           >
             <div className="col-md-5">
               <label htmlFor="fav-input-name" className="form-label fw-bold">
-                Nama Kuliner
+                {teks("profile.form.name_label")}
               </label>
               <input
                 type="text"
                 className="form-control"
                 id="fav-input-name"
-                placeholder="cth: Teh Pucuk"
+                placeholder={teks("profile.form.name_placeholder")}
                 maxLength={40}
                 autoComplete="off"
                 value={inputName}
@@ -210,7 +210,7 @@ export default function FavoriteSection({
             </div>
             <div className="col-md-4">
               <label htmlFor="fav-input-region" className="form-label fw-bold">
-                Asal Wilayah
+                {teks("profile.form.region_label")}
               </label>
               <select
                 className="form-select"
@@ -227,7 +227,7 @@ export default function FavoriteSection({
             </div>
             <div className="col-md-3">
               <button type="submit" className="btn btn-profile w-100">
-                <i className="bi bi-plus-lg"></i> Tambah
+                <i className="bi bi-plus-lg"></i> {teks("profile.form.add")}
               </button>
             </div>
           </form>
@@ -258,7 +258,7 @@ export default function FavoriteSection({
                   type="search"
                   className="form-control"
                   id="fav-search"
-                  placeholder="Cari nama atau wilayah..."
+                  placeholder={teks("profile.search.placeholder")}
                   autoComplete="off"
                   value={searchKeyword}
                   onChange={(e) => setSearchKeyword(e.target.value)}
@@ -278,7 +278,7 @@ export default function FavoriteSection({
                   }
                   onClick={() => setActiveFilter("all")}
                 >
-                  Semua
+                  {teks("profile.filter.all")}
                 </button>
                 <button
                   type="button"
@@ -287,7 +287,7 @@ export default function FavoriteSection({
                   }
                   onClick={() => setActiveFilter("belum")}
                 >
-                  Belum dicoba
+                  {teks("profile.filter.todo")}
                 </button>
                 <button
                   type="button"
@@ -296,7 +296,7 @@ export default function FavoriteSection({
                   }
                   onClick={() => setActiveFilter("sudah")}
                 >
-                  Sudah dicoba
+                  {teks("profile.filter.done")}
                 </button>
               </div>
             </div>
@@ -328,8 +328,8 @@ export default function FavoriteSection({
             <i className="bi bi-emoji-neutral"></i>
             <p id="fav-empty-text" className="mb-0">
               {favorites.length === 0
-                ? "Daftarmu masih kosong. Yuk tambah kuliner pertamamu!"
-                : "Tidak ada kuliner yang cocok dengan pencarian atau filter ini."}
+                ? teks("profile.empty.none")
+                : teks("profile.empty.nomatch")}
             </p>
           </div>
         )}
@@ -343,7 +343,7 @@ export default function FavoriteSection({
       >
         <Modal.Header closeButton className="border-0 pb-0">
           <Modal.Title as="h2" className="h4" id="deleteTitle">
-            Hapus dari daftar?
+            {teks("profile.delete.title")}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
@@ -366,7 +366,7 @@ export default function FavoriteSection({
             id="confirm-delete"
             onClick={konfirmasiHapus}
           >
-            Ya, Hapus
+            {teks("profile.delete.confirm")}
           </button>
         </Modal.Footer>
       </Modal>

@@ -119,14 +119,16 @@ export default function ProfileHero({
                   className="btn btn-profile"
                   onClick={onOpenEdit}
                 >
-                  <i className="bi bi-pencil-square"></i> Edit Profil
+                  <i className="bi bi-pencil-square"></i>{" "}
+                  {teks("profile.btn.edit")}
                 </button>
                 <button
                   type="button"
                   className="btn btn-logout"
                   onClick={onLogout}
                 >
-                  <i className="bi bi-door-closed"></i> Logout
+                  <i className="bi bi-door-closed"></i>{" "}
+                  {teks("profile.btn.logout")}
                 </button>
               </div>
             </div>
@@ -155,15 +157,15 @@ export default function ProfileHero({
 
           <div className="row g-3">
             <StatCard icon="bi-bookmark-heart-fill" angka={totalFavorit}>
-              Total Favorit
+              {teks("profile.stat.total")}
             </StatCard>
 
             <StatCard icon="bi-check-circle-fill" angka={totalSudahDicoba}>
-              Sudah Dicoba
+              {teks("profile.stat.done")}
             </StatCard>
 
             <StatCard icon="bi-compass-fill" angka={totalWilayah}>
-              Wilayah Dijelajahi
+              {teks("profile.stat.regions")}
             </StatCard>
           </div>
 
@@ -172,7 +174,7 @@ export default function ProfileHero({
             aria-label="Progres jelajah kuliner"
           >
             <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="fw-bold">Progres Jelajah Kuliner</span>
+              <span className="fw-bold">{teks("profile.progress.title")}</span>
               <span className="pf-progress-text" id="pf-progress-text">
                 {persentaseProgress}%
               </span>
