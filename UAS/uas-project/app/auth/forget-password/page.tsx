@@ -11,7 +11,7 @@ const JEDA_KIRIM_ULANG = 60;
 type Langkah = "email" | "reset" | "selesai";
 
 async function panggil(path: string, body: object) {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${API_URL}/${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
