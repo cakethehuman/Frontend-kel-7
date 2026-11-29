@@ -65,7 +65,7 @@ export default function ForgetPasswordPage() {
     setInfo("");
     setLoading(true);
     try {
-      const data = await panggil("/api/auth/forgot-password", { email: email.trim() });
+      const data = await panggil("auth/forgot-password", { email: email.trim() });
       setInfo(data.message ?? "Kode verifikasi dikirim.");
       setLangkah("reset");
       setJeda(JEDA_KIRIM_ULANG);
@@ -101,7 +101,7 @@ export default function ForgetPasswordPage() {
 
     setLoading(true);
     try {
-      await panggil("/api/auth/reset-password", {
+      await panggil("auth/reset-password", {
         email: email.trim(),
         otp,
         new_password: passwordBaru,
