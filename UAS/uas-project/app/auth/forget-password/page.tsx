@@ -132,15 +132,25 @@ export default function ForgetPasswordPage() {
               <h1 className="fs-2">Lupa Password</h1>
             </div>
 
-            {error && <Alert variant="danger" className="mt-3 mb-0">{error}</Alert>}
+            {error && (
+              <Alert variant="danger" className="mt-3 mb-0">
+                {error}
+              </Alert>
+            )}
             {info && langkah === "reset" && (
-              <Alert variant="success" className="mt-3 mb-0">{info}</Alert>
+              <Alert variant="success" className="mt-3 mb-0">
+                {info}
+              </Alert>
             )}
 
             {langkah === "email" && (
-              <Form className="d-flex flex-column gap-3 w-100 mt-3" onSubmit={handleKirimKode}>
+              <Form
+                className="d-flex flex-column gap-3 w-100 mt-3"
+                onSubmit={handleKirimKode}
+              >
                 <p className="text-muted mb-0">
-                  Masukkan email akunmu. Kami akan mengirim kode verifikasi 6 digit.
+                  Masukkan email akunmu. Kami akan mengirim kode verifikasi 6
+                  digit.
                 </p>
                 <Form.Group>
                   <Form.Label htmlFor="Email">Email</Form.Label>
@@ -154,17 +164,28 @@ export default function ForgetPasswordPage() {
                     required
                   />
                 </Form.Group>
-                <Button type="submit" disabled={loading} className="bg-primary-color text-light w-100">
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="bg-primary-color text-light w-100"
+                >
                   {loading ? "Mengirim..." : "Kirim Kode Verifikasi"}
                 </Button>
               </Form>
             )}
 
             {langkah === "reset" && (
-              <Form className="d-flex flex-column gap-3 w-100 mt-3" onSubmit={handleReset}>
+              <Form
+                className="d-flex flex-column gap-3 w-100 mt-3"
+                onSubmit={handleReset}
+              >
                 <p className="text-muted mb-0">
                   Kode dikirim ke <b>{email}</b>. Berlaku 10 menit.{" "}
-                  <button type="button" className="btn btn-link p-0 align-baseline" onClick={gantiEmail}>
+                  <button
+                    type="button"
+                    className="btn btn-link p-0 align-baseline"
+                    onClick={gantiEmail}
+                  >
                     Ganti email
                   </button>
                 </p>
@@ -196,7 +217,9 @@ export default function ForgetPasswordPage() {
                 </Form.Group>
 
                 <Form.Group>
-                  <Form.Label htmlFor="konfirmasi">Konfirmasi Password Baru</Form.Label>
+                  <Form.Label htmlFor="konfirmasi">
+                    Konfirmasi Password Baru
+                  </Form.Label>
                   <Form.Control
                     type="password"
                     id="konfirmasi"
@@ -207,7 +230,11 @@ export default function ForgetPasswordPage() {
                   />
                 </Form.Group>
 
-                <Button type="submit" disabled={loading} className="bg-primary-color text-light w-100">
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="bg-primary-color text-light w-100"
+                >
                   {loading ? "Memproses..." : "Ubah Password"}
                 </Button>
 
@@ -217,7 +244,9 @@ export default function ForgetPasswordPage() {
                   disabled={jeda > 0 || loading}
                   onClick={kirimKode}
                 >
-                  {jeda > 0 ? `Kirim ulang kode (${jeda} dtk)` : "Kirim ulang kode"}
+                  {jeda > 0
+                    ? `Kirim ulang kode (${jeda} dtk)`
+                    : "Kirim ulang kode"}
                 </Button>
               </Form>
             )}
@@ -227,7 +256,10 @@ export default function ForgetPasswordPage() {
                 <Alert variant="success">
                   Password berhasil diubah. Silakan login dengan password baru.
                 </Alert>
-                <Link href="/auth/login" className="btn bg-primary-color text-light w-100">
+                <Link
+                  href="/auth/login"
+                  className="btn bg-primary-color text-light w-100"
+                >
                   Ke Halaman Login
                 </Link>
               </div>

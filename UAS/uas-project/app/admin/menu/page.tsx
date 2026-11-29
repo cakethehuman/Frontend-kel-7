@@ -3,8 +3,16 @@
 import { apiFetch } from "@/lib/api";
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
-import { Button, Form, Modal, Table, Spinner, Alert, Card, Badge } from "react-bootstrap";
-
+import {
+  Button,
+  Form,
+  Modal,
+  Table,
+  Spinner,
+  Alert,
+  Card,
+  Badge,
+} from "react-bootstrap";
 
 interface Item {
   id: number;
@@ -148,7 +156,8 @@ export default function AdminMenuPage() {
     }
   };
 
-  const rupiah = (num: number) => `Rp ${Number(num || 0).toLocaleString("id-ID")}`;
+  const rupiah = (num: number) =>
+    `Rp ${Number(num || 0).toLocaleString("id-ID")}`;
 
   return (
     <div className="container-fluid px-0">
@@ -159,7 +168,11 @@ export default function AdminMenuPage() {
             Tambah, edit, atau hapus menu makanan & minuman resto Mie Belitung.
           </p>
         </div>
-        <Button variant="danger" onClick={openAdd} className="d-flex align-items-center gap-1">
+        <Button
+          variant="danger"
+          onClick={openAdd}
+          className="d-flex align-items-center gap-1"
+        >
           <i className="bi bi-plus-lg"></i>
           <span>Tambah Menu</span>
         </Button>
@@ -200,7 +213,8 @@ export default function AdminMenuPage() {
                       height={56}
                       className="img-thumbnail object-fit-cover rounded"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/IMG/mie_belitung.webp";
+                        (e.target as HTMLImageElement).src =
+                          "/IMG/mie_belitung.webp";
                       }}
                     />
                   </td>
@@ -295,7 +309,9 @@ export default function AdminMenuPage() {
                 step={500}
                 placeholder="Contoh: 20000"
                 value={form.price}
-                onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
+                onChange={(e) =>
+                  setForm({ ...form, price: Number(e.target.value) })
+                }
               />
             </Form.Group>
 
@@ -311,7 +327,9 @@ export default function AdminMenuPage() {
                 rows={2}
                 placeholder="Deskripsi singkat untuk makanan"
                 value={form.description}
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, description: e.target.value })
+                }
               />
             </Form.Group>
 
@@ -325,7 +343,11 @@ export default function AdminMenuPage() {
             </Form.Group>
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" disabled={saving} onClick={() => setShow(false)}>
+            <Button
+              variant="secondary"
+              disabled={saving}
+              onClick={() => setShow(false)}
+            >
               Batal
             </Button>
             <Button variant="danger" type="submit" disabled={saving}>

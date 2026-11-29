@@ -2,7 +2,6 @@ import { Router } from "express";
 import { prisma } from "../lib/prisma";
 import { requireAdmin } from "../middleware/requireAdmin";
 
-
 const router = Router();
 
 const POLA_KUNCI = /^(home|profile|about|contact)\.[a-z0-9._-]{1,80}$/;
@@ -19,8 +18,7 @@ function bacaNilai(teks: string): unknown {
 
 router.get("/", async (req, res) => {
   try {
-    const prefix =
-      typeof req.query.prefix === "string" ? req.query.prefix : "";
+    const prefix = typeof req.query.prefix === "string" ? req.query.prefix : "";
 
     if (prefix !== "" && !POLA_PREFIX.test(prefix)) {
       res.status(400).json({ message: "Prefix tidak valid." });
@@ -49,7 +47,8 @@ router.put("/:key", ...requireAdmin, async (req, res) => {
     const key = String(req.params.key);
     if (!POLA_KUNCI.test(key)) {
       res.status(400).json({
-        message: "Kunci tidak valid. Harus diawali home. atau profile., about., atau contact",
+        message:
+          "Kunci tidak valid. Harus diawali home. atau profile., about., atau contact",
       });
       return;
     }

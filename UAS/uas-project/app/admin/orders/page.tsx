@@ -2,9 +2,15 @@
 
 import { apiFetch } from "@/lib/api";
 import { useEffect, useState } from "react";
-import { Badge, Form, Table, Spinner, Alert, Button, Card } from "react-bootstrap";
-
-
+import {
+  Badge,
+  Form,
+  Table,
+  Spinner,
+  Alert,
+  Button,
+  Card,
+} from "react-bootstrap";
 
 type Status = "pending" | "cooking" | "done" | "finished" | "cancelled";
 
@@ -83,7 +89,7 @@ export default function AdminOrdersPage() {
       }
 
       setOrders((prev) =>
-        prev.map((o) => (o.id === id ? { ...o, status: newStatus } : o))
+        prev.map((o) => (o.id === id ? { ...o, status: newStatus } : o)),
       );
     } catch (err: any) {
       console.error("Error updating status:", err);
@@ -93,7 +99,8 @@ export default function AdminOrdersPage() {
     }
   };
 
-  const rupiah = (num: number) => `Rp ${Number(num || 0).toLocaleString("id-ID")}`;
+  const rupiah = (num: number) =>
+    `Rp ${Number(num || 0).toLocaleString("id-ID")}`;
 
   return (
     <div className="container-fluid px-0">
@@ -101,7 +108,8 @@ export default function AdminOrdersPage() {
         <div>
           <h2 className="fw-bold mb-1">Daftar Pesanan (Orders)</h2>
           <p className="text-muted mb-0">
-            Pesanan yang dibeli pelanggan otomatis langsung masuk ke sini secara real-time.
+            Pesanan yang dibeli pelanggan otomatis langsung masuk ke sini secara
+            real-time.
           </p>
         </div>
         <Button
@@ -131,7 +139,8 @@ export default function AdminOrdersPage() {
           <i className="bi bi-receipt fs-1 text-muted mb-2"></i>
           <h4>Belum Ada Pesanan Masuk</h4>
           <p className="text-muted">
-            Saat pelanggan membeli makanan di menu dan checkout, pesanan akan muncul di sini.
+            Saat pelanggan membeli makanan di menu dan checkout, pesanan akan
+            muncul di sini.
           </p>
         </Card>
       ) : (
@@ -170,7 +179,9 @@ export default function AdminOrdersPage() {
                       {o.type === "dinein" ? "Dine-in" : "Takeaway"}
                     </Badge>
                     {o.table && (
-                      <div className="small text-muted mt-1">Meja #{o.table}</div>
+                      <div className="small text-muted mt-1">
+                        Meja #{o.table}
+                      </div>
                     )}
                   </td>
                   <td>
@@ -196,7 +207,10 @@ export default function AdminOrdersPage() {
                     <span className="fw-bold">{rupiah(o.total)}</span>
                   </td>
                   <td>
-                    <Badge bg={colors[o.status] || "secondary"} className="text-capitalize">
+                    <Badge
+                      bg={colors[o.status] || "secondary"}
+                      className="text-capitalize"
+                    >
                       {o.status}
                     </Badge>
                   </td>
@@ -206,7 +220,9 @@ export default function AdminOrdersPage() {
                       className="w-auto"
                       disabled={updatingId === o.id}
                       value={o.status}
-                      onChange={(e) => setStatus(o.id, e.target.value as Status)}
+                      onChange={(e) =>
+                        setStatus(o.id, e.target.value as Status)
+                      }
                     >
                       <option value="pending">pending</option>
                       <option value="cooking">cooking</option>

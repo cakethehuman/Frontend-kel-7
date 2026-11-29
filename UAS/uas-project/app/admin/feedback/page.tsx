@@ -2,9 +2,16 @@
 
 import { apiFetch } from "@/lib/api";
 import { useEffect, useState } from "react";
-import { Badge, Button, Table, Spinner, Alert, Card, Row, Col } from "react-bootstrap";
-
-
+import {
+  Badge,
+  Button,
+  Table,
+  Spinner,
+  Alert,
+  Card,
+  Row,
+  Col,
+} from "react-bootstrap";
 
 interface Feedback {
   feedback_id: number;
@@ -138,7 +145,8 @@ export default function AdminFeedbackPage() {
           <i className="bi bi-chat-dots fs-1 text-muted mb-2"></i>
           <h4>Belum Ada Feedback</h4>
           <p className="text-muted">
-            Feedback yang dikirim pelanggan dari halaman kontak akan muncul di sini.
+            Feedback yang dikirim pelanggan dari halaman kontak akan muncul di
+            sini.
           </p>
         </Card>
       ) : (
@@ -160,7 +168,9 @@ export default function AdminFeedbackPage() {
                   <td className="text-muted">#{f.feedback_id}</td>
                   <td>
                     <div className="fw-semibold">{f.name}</div>
-                    <small className="text-muted">{f.email || f.user?.email || "-"}</small>
+                    <small className="text-muted">
+                      {f.email || f.user?.email || "-"}
+                    </small>
                   </td>
                   <td>
                     <Badge bg={categoryColors[f.category] || "secondary"}>
@@ -174,7 +184,13 @@ export default function AdminFeedbackPage() {
                     </span>
                     <span className="text-muted small"> / 5</span>
                   </td>
-                  <td style={{ minWidth: "260px", maxWidth: "420px", whiteSpace: "normal" }}>
+                  <td
+                    style={{
+                      minWidth: "260px",
+                      maxWidth: "420px",
+                      whiteSpace: "normal",
+                    }}
+                  >
                     {f.message}
                   </td>
                   <td>

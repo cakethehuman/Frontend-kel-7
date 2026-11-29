@@ -83,7 +83,9 @@ router.post("/", loggedIn, async (req, res) => {
     res.status(201).json(feedbackBaru);
   } catch (error) {
     console.error("Error creating feedback:", error);
-    res.status(500).json({ message: "Terjadi kesalahan server saat menyimpan feedback." });
+    res
+      .status(500)
+      .json({ message: "Terjadi kesalahan server saat menyimpan feedback." });
   }
 });
 

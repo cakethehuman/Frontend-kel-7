@@ -29,7 +29,9 @@ router.get("/", loggedIn, async (_req, res) => {
     });
   } catch (error) {
     console.error("Error fetching profile:", error);
-    res.status(500).json({ message: "Gagal mengambil data profil dari database." });
+    res
+      .status(500)
+      .json({ message: "Gagal mengambil data profil dari database." });
   }
 });
 

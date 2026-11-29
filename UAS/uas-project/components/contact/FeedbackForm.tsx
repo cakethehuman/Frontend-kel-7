@@ -5,6 +5,7 @@ import { Button, Col, Row, Form, Container } from "react-bootstrap";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContent";
+import { useContent } from "@/lib/siteContent";
 
 const starLabels = [
   "Belum dinilai",
@@ -57,6 +58,7 @@ function Field({ id, label, required, error, children }: FieldProps) {
 
 export default function FeedbackForm() {
   const { user } = useAuth();
+  const { teks } = useContent();
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [alertMsg, setAlertMsg] = useState<string | null>(null);
@@ -99,7 +101,6 @@ export default function FeedbackForm() {
     setSending(true);
 
     try {
-      // apiFetch = pakai API_URL + credentials: "include" (cookie login ikut terkirim)
       const res = await apiFetch("/feedback", {
         method: "POST",
         body: JSON.stringify({
@@ -111,8 +112,6 @@ export default function FeedbackForm() {
         }),
       });
 
-      // Baca sebagai teks dulu: kalau server balas HTML/teks (404/500 Vercel),
-      // jangan dianggap "tidak bisa terhubung".
       const text = await res.text();
       let data: { message?: string } = {};
       try {
@@ -131,7 +130,6 @@ export default function FeedbackForm() {
         );
       }
     } catch (e) {
-      // Masuk sini hanya kalau fetch benar-benar gagal (jaringan / CORS)
       console.error(e);
       setAlertMsg("Tidak bisa terhubung ke server. Pastikan backend sudah berjalan.");
     }
@@ -146,11 +144,11 @@ export default function FeedbackForm() {
           <Col lg={6}>
             <SectionHeading
               variant="section"
-              eyebrow="Saran & Masukan"
-              title="Katakan Apa Saja, Dapur Kami Mendengar"
+              eyebrow={teks("contact.feedback.eyebrow")}
+              title={teks("contact.feedback.title")}
             />
             <p className="section-copy">
-              Setiap pesan yang masuk akan dibaca langsung oleh kepala dapur.
+              {teks("contact.feedback.copy")}
             </p>
           </Col>
 
@@ -165,7 +163,7 @@ export default function FeedbackForm() {
               {sent ? (
                 <div className="form-success show align-items-center fw-bold flex-column text-center gap-2" role="status">
                   <i className="bi bi-check-circle" />
-                  <p className="m-0">Terima kasih, masukanmu sudah terkirim!</p>
+                  <p className="m-0">{teks("contact.feedback.success")}</p>
                 </div>
               ) : (
                 <Form noValidate onSubmit={handleSubmit}>
@@ -214,7 +212,7 @@ export default function FeedbackForm() {
 
                   <Button type="submit" disabled={sending} className="btn-app btn-solid d-inline-flex align-items-center gap-2 rounded-pill border-0">
                     <i className="bi bi-send" />{" "}
-                    <span>{sending ? "Mengirim..." : "Kirim Masukan"}</span>
+                    <span>{sending ? "Mengirim..." : teks("contact.feedback.submit")}</span>
                   </Button>
                 </Form>
               )}
